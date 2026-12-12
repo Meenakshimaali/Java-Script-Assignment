@@ -100,18 +100,19 @@
   <header>
     <div class="top-row">
       <h1 id="current-title">Assignment 1: Leap Year Checker (Ass1.html)</h1>
-      <a id="open-full" class="open-link" href="Ass1.html" target="_blank" rel="noopener">Open in New Tab</a>
+      <a id="open-full" class="open-link" href="assignments/Ass1.html" target="_blank" rel="noopener">Open in New Tab</a>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Assignments">
-      <button class="tab-btn active" data-file="Java Script Assignment/Ass1.html" data-label="Assignment 1: Leap Year Checker">Ass 1</button>
+      <button class="tab-btn active" data-file="Ass1.html" data-label="Assignment 1: Leap Year Checker">Ass 1</button>
       <button class="tab-btn" data-file="Ass2.html" data-label="Assignment 2: Armstrong Number Finder">Ass 2</button>
       <button class="tab-btn" data-file="Ass3.html" data-label="Assignment 3: Chess Board Layout">Ass 3</button>
       <button class="tab-btn" data-file="Ass4.html" data-label="Assignment 4: Student Details Table">Ass 4</button>
+      <button class="tab-btn" data-file="Ass5.html" data-label="Assignment 5">Ass 5</button>
       <button class="tab-btn" data-file="Ass6.html" data-label="Assignment 6: Alphabetical Sort">Ass 6</button>
       <button class="tab-btn" data-file="Ass7.html" data-label="Assignment 7: Password Checker">Ass 7</button>
       <button class="tab-btn" data-file="Ass8.html" data-label="Assignment 8: Style Customizer">Ass 8</button>
-      <button class="tab-btn" data-file="Ass9.html" data-label="Assignment 9: Student Form">Ass 9</button>
+      <button class="tab-btn" data-file="Ass9.htm.html" data-label="Assignment 9: Student Form">Ass 9</button>
       <button class="tab-btn" data-file="Ass10.html" data-label="Assignment 10: String Combination">Ass 10</button>
       <button class="tab-btn" data-file="Ass11.html" data-label="Assignment 11: Dynamic Nav Bar">Ass 11</button>
       <button class="tab-btn" data-file="Ass12.html" data-label="Assignment 12: Mouse Events on Multiple Images">Ass 12</button>
@@ -120,28 +121,37 @@
   </header>
 
   <main>
-    <iframe id="assignment-frame" class="viewer-frame" src="Ass1.html" title="Assignment Viewer"></iframe>
+    <iframe id="assignment-frame" class="viewer-frame" src="assignments/Ass1.html" title="Assignment Viewer"></iframe>
   </main>
 
   <script>
+    // Apne subfolder ka exact naam yahan likhein (agar folder mein space ho to %20 ya bina space wala naam rakhein)
+    const FOLDER_NAME = "assignments";
+
     const buttons = document.querySelectorAll(".tab-btn");
     const frame = document.getElementById("assignment-frame");
     const titleEl = document.getElementById("current-title");
     const openFullEl = document.getElementById("open-full");
 
+    function loadAssignment(btn) {
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const file = btn.getAttribute("data-file");
+      const label = btn.getAttribute("data-label");
+      const fullPath = `${FOLDER_NAME}/${file}`;
+
+      frame.src = fullPath;
+      titleEl.textContent = `${label} (${fullPath})`;
+      openFullEl.href = fullPath;
+    }
+
     buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        const file = btn.getAttribute("data-file");
-        const label = btn.getAttribute("data-label");
-
-        frame.src = file;
-        titleEl.textContent = `${label} (${file})`;
-        openFullEl.href = file;
-      });
+      btn.addEventListener("click", () => loadAssignment(btn));
     });
+
+    // Page load hote hi Ass 1 ko FOLDER_NAME ke saath load karega
+    loadAssignment(buttons[0]);
   </script>
 </body>
 </html>
